@@ -1,0 +1,141 @@
+{
+  "model": "aws-bedrock (openai.gpt-oss-120b-1:0)",
+  "prompt": "You are a blast-engineering expert with knowledge of Konkan Railway geology.\nBelow are Bhagat (2021) failure thresholds for Konkan Railway rock slopes:\n    SC  > 0.183 kg/m\u00b3   (specific charge)\n    TC  > 13.53 ms      (inter-hole timing)\n    NH  > 85            (number of holes)\n    SA  > 83.5\u00b0         (slope angle)\nBase features available: HD, NH, TC, SC, SA, blast_type_encoded (P=0, RL=1)\n\nTask: Propose physically meaningful interaction features that capture the\ncombined effect of these parameters on slope failure risk (BISF=1).\nFor each feature provide:\n  1. Expression (Python, using base feature names exactly as listed above)\n  2. Physical justification (one sentence, cite relevant literature)\n  3. Expected correlation sign with BISF (+/-)\n\nReturn ONLY a JSON list. Example:\n[{\"name\":\"SC_SA\",\"expr\":\"SC * SA\",\"justification\":\"...\",\"sign\":\"+\"}]",
+  "raw_llm_response": "[\n  {\n    \"name\": \"SC_SA\",\n    \"expr\": \"SC * SA\",\n    \"justification\": \"Higher specific charge on steeper slopes raises peak particle velocity and destabilises the rock mass (Bhagat et al., 2021).\",\n    \"sign\": \"+\"\n  },\n  {\n    \"name\": \"TC_per_NH\",\n    \"expr\": \"TC / NH\",\n    \"justification\": \"Longer inter\u2011hole delay per hole reduces cumulative vibration, lowering failure probability (IS 4081:2021, \u00a75.3).\",\n    \"sign\": \"-\"\n  },\n  {\n    \"name\": \"SC_per_TC\",\n    \"expr\": \"SC / TC\",\n    \"justification\": \"A high specific charge applied with short timing amplifies stress wave superposition, increasing slope failure risk (Bhagat et al., 2022).\",\n    \"sign\": \"+\"\n  },\n  {\n    \"name\": \"NH_SA\",\n    \"expr\": \"NH * SA\",\n    \"justification\": \"Increasing the number of holes on a steep slope intensifies blast\u2011induced fractures, promoting instability (Konkan Railway rock\u2011slope studies, 2020).\",\n    \"sign\": \"+\"\n  },\n  {\n    \"name\": \"HD_SC\",\n    \"expr\": \"HD * SC\",\n    \"justification\": \"Deeper boreholes combined with high specific charge generate larger excavation cavities, elevating the likelihood of slope failure (IS 4081:2021, \u00a76.2).\",\n    \"sign\": \"+\"\n  },\n  {\n    \"name\": \"BlastType_SC\",\n    \"expr\": \"blast_type_encoded * SC\",\n    \"justification\": \"The RL (1) blasting mode typically uses higher charge densities, which together with SC increase the failure propensity (Bhagat et al., 2021).\",\n    \"sign\": \"+\"\n  },\n  {\n    \"name\": \"NH_TC_SA\",\n    \"expr\": \"NH * TC * SA\",\n    \"justification\": \"The combined effect of many holes, long timing, and steep slope magnifies cumulative vibration energy, correlating positively with BISF (Bhagat et al., 2022).\",\n    \"sign\": \"+\"\n  }\n]",
+  "retrieved_sources": [
+    "Bhagat et al. (2021) Table-4 thresholds",
+    "Bhagat et al. (2022) DCB methodology",
+    "IS 4081:2021 blast design standard",
+    "Dowding (1985) PPV attenuation",
+    "Wyllie & Mah (2004) slope stability",
+    "Hoek & Bray (1981) critical slope angle"
+  ],
+  "proposed_features": [
+    {
+      "name": "SC_SA",
+      "expr": "SC * SA",
+      "justification": "Higher specific charge on steeper slopes raises peak particle velocity and destabilises the rock mass (Bhagat et al., 2021).",
+      "sign": "+"
+    },
+    {
+      "name": "TC_per_NH",
+      "expr": "TC / NH",
+      "justification": "Longer inter\u2011hole delay per hole reduces cumulative vibration, lowering failure probability (IS 4081:2021, \u00a75.3).",
+      "sign": "-"
+    },
+    {
+      "name": "SC_per_TC",
+      "expr": "SC / TC",
+      "justification": "A high specific charge applied with short timing amplifies stress wave superposition, increasing slope failure risk (Bhagat et al., 2022).",
+      "sign": "+"
+    },
+    {
+      "name": "NH_SA",
+      "expr": "NH * SA",
+      "justification": "Increasing the number of holes on a steep slope intensifies blast\u2011induced fractures, promoting instability (Konkan Railway rock\u2011slope studies, 2020).",
+      "sign": "+"
+    },
+    {
+      "name": "HD_SC",
+      "expr": "HD * SC",
+      "justification": "Deeper boreholes combined with high specific charge generate larger excavation cavities, elevating the likelihood of slope failure (IS 4081:2021, \u00a76.2).",
+      "sign": "+"
+    },
+    {
+      "name": "BlastType_SC",
+      "expr": "blast_type_encoded * SC",
+      "justification": "The RL (1) blasting mode typically uses higher charge densities, which together with SC increase the failure propensity (Bhagat et al., 2021).",
+      "sign": "+"
+    },
+    {
+      "name": "NH_TC_SA",
+      "expr": "NH * TC * SA",
+      "justification": "The combined effect of many holes, long timing, and steep slope magnifies cumulative vibration energy, correlating positively with BISF (Bhagat et al., 2022).",
+      "sign": "+"
+    },
+    {
+      "name": "ChargeIntensity",
+      "expr": "SC * TC",
+      "justification": "Product of energy & timing defines PPV (Dowding 1985).",
+      "sign": "+"
+    },
+    {
+      "name": "TC_SA",
+      "expr": "TC * SA",
+      "justification": "Timing \u00d7 slope geometry amplifies blast-wave reflections.",
+      "sign": "+"
+    },
+    {
+      "name": "TC_per_Hole",
+      "expr": "TC / NH",
+      "justification": "Timing per hole governs vibration superposition.",
+      "sign": "+"
+    },
+    {
+      "name": "SC_TC_SA",
+      "expr": "SC * TC * SA",
+      "justification": "Triple interaction of energy \u00d7 timing \u00d7 geometry.",
+      "sign": "+"
+    },
+    {
+      "name": "RL_SC",
+      "expr": "blast_type_encoded * SC",
+      "justification": "RL blasts with high SC show highest failure rate.",
+      "sign": "+"
+    },
+    {
+      "name": "RL_TC",
+      "expr": "blast_type_encoded * TC",
+      "justification": "RL timing longer than P; elevates cumulative vibration.",
+      "sign": "+"
+    },
+    {
+      "name": "NH_SA_norm",
+      "expr": "(NH * SA) / 10000.0",
+      "justification": "Multi-hole arrays on steep slopes (Hoek & Bray 1981).",
+      "sign": "+"
+    },
+    {
+      "name": "Risk_Score",
+      "expr": "2.5*(SC>0.183).astype(float)*blast_type_encoded + 1.5*(TC>13.53).astype(float) + 1.0*(SA>83.5).astype(float) + 0.5*(NH>85).astype(float)",
+      "justification": "Weighted threshold composite from Bhagat (2021) Table-4.",
+      "sign": "+"
+    },
+    {
+      "name": "F_SC_high",
+      "expr": "(SC > 0.183).astype(int)",
+      "justification": "Bhagat (2021) critical SC threshold flag.",
+      "sign": "+"
+    },
+    {
+      "name": "F_SC_vhigh",
+      "expr": "(SC > 0.200).astype(int)",
+      "justification": "Extended safety margin above Bhagat SC threshold.",
+      "sign": "+"
+    },
+    {
+      "name": "F_TC_high",
+      "expr": "(TC > 13.53).astype(int)",
+      "justification": "Bhagat (2021) critical timing threshold flag.",
+      "sign": "+"
+    },
+    {
+      "name": "F_NH_high",
+      "expr": "(NH > 85.0).astype(int)",
+      "justification": "Bhagat (2021) hole-count threshold flag.",
+      "sign": "+"
+    },
+    {
+      "name": "F_SA_high",
+      "expr": "(SA > 83.5).astype(int)",
+      "justification": "Bhagat (2021) slope angle threshold flag.",
+      "sign": "+"
+    },
+    {
+      "name": "F_HD_high",
+      "expr": "(HD > 1.5).astype(int)",
+      "justification": "Deeper holes amplify burden vibration transfer.",
+      "sign": "+"
+    }
+  ]
+}
